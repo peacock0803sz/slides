@@ -46,8 +46,8 @@
     var(--oa-ground);
   color: var(--oa-text);
   font-family: var(--oa-font-body);
-  font-size: 26px;
-  line-height: 1.4;
+  font-size: 30px;
+  line-height: 1.5;
 }
 
 /* The first heading is the slide title at any level, so `##` sub-slides nest in <Toc> yet look the same */
@@ -57,8 +57,8 @@
   margin: 0 0 32px;
   padding-left: 28px;
   font-family: var(--oa-font-display);
-  font-size: 44px;
-  font-weight: 900;
+  font-size: 48px;
+  font-weight: 700;
   line-height: 1.2;
 }
 
