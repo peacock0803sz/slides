@@ -19,23 +19,8 @@ const imageUrl = computed(() => props.image && resolveAssetUrl(props.image))
 </template>
 
 <style>
-/* The title moves to the bottom as a lower third, the way a name super introduces a speaker */
-.slidev-layout.profile {
-  display: flex;
-  flex-direction: column;
-}
-
 .slidev-layout.profile.oa-with-image {
   padding-right: 496px;
-}
-
-.slidev-layout.profile > :is(h1, h2, h3, h4):first-child {
-  order: 1;
-  align-self: flex-start;
-  margin: auto 0 0;
-  padding: 17px 28px 17px 32px;
-  font-size: 40px;
-  line-height: 1.2;
 }
 
 .slidev-layout.profile .oa-profile-photo {

@@ -267,8 +267,7 @@
  * Lower third: a white caption box hanging off an 8px tally. The tally covers the box's 1px top and
  * bottom borders, so it runs the full height like a separate bar.
  */
-.slidev-layout.cover > h3,
-.slidev-layout.profile > :is(h1, h2, h3, h4):first-child {
+.slidev-layout.cover > h3 {
   position: relative;
   padding-left: 32px;
   border: 1px solid var(--oa-line);
@@ -276,8 +275,7 @@
   background: var(--oa-surface);
 }
 
-.slidev-layout.cover > h3::before,
-.slidev-layout.profile > :is(h1, h2, h3, h4):first-child::before {
+.slidev-layout.cover > h3::before {
   content: "";
   position: absolute;
   top: -1px;

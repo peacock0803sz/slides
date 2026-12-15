@@ -56,7 +56,7 @@
   animation: oa-wipe 200ms ease-out;
 }
 
-/* The lower thirds wipe out of their tally every time their slide comes up */
+/* The cover's lower third wipes out of its tally every time the slide comes up */
 @keyframes oa-lower-third {
   from {
     clip-path: inset(0 calc(100% - 8px) 0 0);
@@ -67,8 +67,7 @@
   }
 }
 
-.slidev-layout.cover > h3,
-.slidev-layout.profile > :is(h1, h2, h3, h4):first-child {
+.slidev-layout.cover > h3 {
   animation: oa-lower-third 200ms ease-out;
 }
 
@@ -86,7 +85,6 @@
 /* Print and export capture the settled state, lamps lit. `oa-still` marks print mode where html.print is missing */
 html.print :where(.slidev-layout .slidev-vclick-target),
 html.print .slidev-layout.cover > h3,
-html.print .slidev-layout.profile > :is(h1, h2, h3, h4):first-child,
 html.print .oa-rec-lamp,
 .oa-still .oa-rec-lamp {
   animation: none;
@@ -96,7 +94,6 @@ html.print .oa-rec-lamp,
 @media (prefers-reduced-motion: reduce) {
   :where(.slidev-layout .slidev-vclick-target:not(.slidev-vclick-hidden, [class*="slidev-vclick-anim-"])),
   .slidev-layout.cover > h3,
-  .slidev-layout.profile > :is(h1, h2, h3, h4):first-child,
   .oa-rec-on > .oa-rec-lamp,
   .oa-wipe-enter-active,
   .oa-wipe-leave-active,
