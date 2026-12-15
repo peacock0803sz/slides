@@ -21,7 +21,7 @@ The theme sets a 1280×720 canvas, turns off the copy button on code blocks (`co
 - The first heading of a slide is its title, whatever its level, so `##` sub-slides nest under `#` sections in `<Toc>` and still look like titles. Later `##` render as a lead and `###` as a subheading.
 - A paragraph right after a blockquote or a table is styled as its source.
 - ```` ```nix [devenv.nix] ```` shows the file name above the code block.
-- `<QRCode text="https://…" />` draws a 220px QR code for the text at the bottom right, above the page number. It is an SVG, so it stays sharp on a projector and in exports.
+- `<QRCode text="https://…" caption="…" caption-side="top" />` draws a 200px QR code for the text at the bottom right, above the page number. The optional caption goes below the code, or on the side `caption-side` names: `top`, `left` or `right`. On the left or right it lies on its side. It is an SVG, so it stays sharp on a projector and in exports.
 
 ## Motion
 

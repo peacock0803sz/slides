@@ -2,9 +2,13 @@
 import * as QRCode from 'qrcode'
 import { ref, watchEffect } from 'vue'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   text: string
-}>()
+  caption?: string
+  captionSide?: 'top' | 'bottom' | 'left' | 'right'
+}>(), {
+  captionSide: 'bottom',
+})
 
 const svg = ref('')
 
@@ -15,5 +19,8 @@ watchEffect(async () => {
 </script>
 
 <template>
-  <div class="oa-qrcode" v-html="svg" />
+  <figure class="oa-qrcode" :class="`oa-qrcode-caption-${captionSide}`">
+    <div class="oa-qrcode-code" v-html="svg" />
+    <figcaption v-if="caption">{{ caption }}</figcaption>
+  </figure>
 </template>

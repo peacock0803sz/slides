@@ -262,19 +262,75 @@
   background: var(--oa-pgm);
 }
 
-/* The QRCode component shares the page number's right edge and leaves 30px above its 18px line */
+/*
+ * The QRCode component shares the page number's right edge and leaves 30px above its 18px line. A
+ * caption above or below grows it upward, so the code stays 200px to keep clear of a long bullet
+ * on its left.
+ */
 .oa-qrcode {
+  --oa-qrcode-size: 200px;
   position: absolute;
   right: 88px;
   bottom: 96px;
-  width: 220px;
-  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
 }
 
-.oa-qrcode > svg {
+/* The square holds its place before the SVG arrives, so the caption doesn't jump */
+.oa-qrcode-code {
+  flex: none;
+  width: var(--oa-qrcode-size);
+  aspect-ratio: 1;
+}
+
+.oa-qrcode-code > svg {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.oa-qrcode > figcaption {
+  font-size: 24px;
+  line-height: 1;
+  text-align: center;
+  color: var(--oa-text-2);
+}
+
+/* Above or below the code, a caption wraps within its width */
+.oa-qrcode-caption-top,
+.oa-qrcode-caption-bottom {
+  width: var(--oa-qrcode-size);
+}
+
+.oa-qrcode-caption-top {
+  flex-direction: column-reverse;
+}
+
+.oa-qrcode-caption-left {
+  flex-direction: row-reverse;
+}
+
+.oa-qrcode-caption-right {
+  flex-direction: row;
+}
+
+/*
+ * Beside the code, a caption lies on its side and wraps within the code's height. Its baseline
+ * faces the code on either side, so the right one reads downward and the left one, turned over,
+ * reads upward.
+ */
+.oa-qrcode-caption-left > figcaption,
+.oa-qrcode-caption-right > figcaption {
+  max-height: var(--oa-qrcode-size);
+  writing-mode: vertical-rl;
+  text-orientation: sideways;
+}
+
+.oa-qrcode-caption-left > figcaption {
+  transform: rotate(180deg);
 }
 
 /*
