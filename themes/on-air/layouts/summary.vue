@@ -63,7 +63,7 @@
 .slidev-layout.summary > :is(ol, ul) > li > p:not(:first-child) {
   margin: 6px 0 0;
   font-family: var(--oa-font-body);
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 400;
   line-height: 1.4;
   color: var(--oa-text-2);
