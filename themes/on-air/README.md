@@ -35,7 +35,7 @@ The theme sets a 1280×720 canvas, turns off the copy button on code blocks (`co
 | --- | --- |
 | `cover` | `#` title, `##` subtitle and `###` as the lower third: its first line is set large as the name and the lines after it (separate them with `<br>`) as meta. A figure in the `::figure::` slot sits right of the title at 72px. `image` shows a photo in a red program frame on the right. `callout` is ignored. |
 | `toc` | Write `<Toc columns="2" maxDepth="2" />`. Top-level entries are numbered 01, 02, ... A hand-written list works too. |
-| `profile` | `image` shows a square photo with rounded corners on the right. Write a tight list (no blank lines between items) of `- **Key** value`, each with an optional nested list for sub lines. The key column fits the longest key. |
+| `profile` | `image` shows a square photo with rounded corners on the right. The details are an ordinary bulleted list, such as `- 名前: Peacock`, with nested items for sub lines. |
 | `section` | `#` title and optional `##` subtitle. The number follows the entry's position in `<Toc>` (04 for the fourth); override it with `number: 4` or any text, or hide it with `number: false`. |
 | `two-cols` | The default slot is the header. Columns go in `::left::` and `::right::`, each starting with a heading. |
 | `default` | Title and body with a page number. |
