@@ -60,6 +60,7 @@ import PageNumber from '../components/PageNumber.vue'
 .slidev-layout.numbers > p {
   grid-row: 3;
   margin: 0;
+  font-size: 26px;
   line-height: 1.4;
 }
 </style>
