@@ -319,7 +319,7 @@ preemptの前後で接続拒否が減るはず、という予想。
     - 分母が無いまま4回持ち越したことも、ノートを並べると読める
 - 詳しい経緯は[技術ブログの記事](https://tech.groove-x.com/entry/sre-measurement-with-saenm)に書いた
 
-<QRCode text="https://tech.groove-x.com/entry/sre-measurement-with-saenm" />
+<QRCode text="https://tech.groove-x.com/entry/sre-measurement-with-saenm" caption="技術ブログ" caption-side="right" />
 
 <!--
 30秒
