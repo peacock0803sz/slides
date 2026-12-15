@@ -1,0 +1,22 @@
+{
+  "name": "k8snovice43",
+  "private": true,
+  "scripts": {
+    "build": "slidev build --base /k8snovice43/",
+    "postbuild": "mv ./dist ../../dist/k8snovice43/",
+    "dev": "slidev",
+    "format": "slidev format slides.md",
+    "export:pdf": "mkdir -p dist && slidev export --format pdf --output dist/k8snovice43.pdf",
+    "preexport:cover": "mkdir -p slides-export public",
+    "export:cover": "slidev export --format png",
+    "postexport:cover": "mv slides-export/1.png public/cover.png"
+  },
+  "dependencies": {
+    "@peacock0803sz/theme-on-air": "workspace:*",
+    "@slidev/cli": "^53.4.0",
+    "markdown-it": "^14.3.3"
+  },
+  "devDependencies": {
+    "playwright-chromium": "catalog:"
+  }
+}
