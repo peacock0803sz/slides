@@ -262,6 +262,21 @@
   background: var(--oa-pgm);
 }
 
+/* The QRCode component shares the page number's right edge and leaves 30px above its 18px line */
+.oa-qrcode {
+  position: absolute;
+  right: 88px;
+  bottom: 96px;
+  width: 250px;
+  height: 250px;
+}
+
+.oa-qrcode > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /*
  * Lower third: a white caption box hanging off an 8px tally. The tally covers the box's 1px top and
  * bottom borders, so it runs the full height like a separate bar.

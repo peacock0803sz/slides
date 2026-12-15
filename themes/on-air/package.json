@@ -16,9 +16,13 @@
   "publishConfig": {
     "@peacock0803sz:registry": "https://npm.pkg.github.com"
   },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
   "devDependencies": {
     "@slidev/cli": "^53.0.0",
     "@slidev/types": "^53.0.0",
+    "@types/qrcode": "^1.5.6",
     "markdown-it": "^14.3.3"
   },
   "slidev": {
