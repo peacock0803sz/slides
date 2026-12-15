@@ -43,7 +43,7 @@ watch(isActive, active => active && nextTick(fitLowerThird))
 </script>
 
 <template>
-  <div ref="root" class="slidev-layout cover" :class="{ 'oa-with-monitor': image, 'oa-still': isPrintMode }">
+  <div ref="root" class="slidev-layout cover" :class="{ 'oa-with-monitor': image, 'oa-with-figure': $slots.figure, 'oa-still': isPrintMode }">
     <div class="oa-cover-rec oa-rec-on">
       <span class="oa-rec-lamp" />REC 00:00:00:00
     </div>
@@ -60,18 +60,28 @@ watch(isActive, active => active && nextTick(fitLowerThird))
  * The title, its figure and the subtitle sit between two flexible rows, which center them on the
  * monitor on the right. An empty pseudo-element holds rows 2 to 5, so the lower third and anything
  * after it always flow in below them.
+ *
+ * The 1fr column has a fixed minimum, the figure's 72px or 0. With the default auto minimum, Chrome
+ * widens it to fit the items spanning it, above all the lower third whose width fitLowerThird pins,
+ * so without a monitor a long title wraps early and leaves the right side empty.
  */
 .slidev-layout.cover {
+  --oa-cover-figure-min: 0px;
+
   display: grid;
   grid-template-rows: auto 1fr auto auto 1fr;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(var(--oa-cover-figure-min), 1fr);
   column-gap: 24px;
   padding: 56px 72px 64px;
 }
 
+.slidev-layout.cover.oa-with-figure {
+  --oa-cover-figure-min: 72px;
+}
+
 /* The monitor is 500px wide, 40px from the title block */
 .slidev-layout.cover.oa-with-monitor {
-  grid-template-columns: auto 1fr 516px;
+  grid-template-columns: auto minmax(var(--oa-cover-figure-min), 1fr) 516px;
 }
 
 .slidev-layout.cover::before {
