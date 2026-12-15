@@ -24,10 +24,10 @@ The theme sets a 1280×720 canvas, turns off the copy button on code blocks (`co
 
 ## Motion
 
-- Slides cut from one to the next like a vision mixer, because the theme sets no transition. Set `transition` in the frontmatter to pick one.
+- Slides wipe from one to the next like a vision mixer, in `--slidev-transition-duration` (0.5s by default). Going forward, the next slide wipes in from the left edge; going back, the current slide wipes away to the left edge. Set `transition` in the frontmatter to pick another one, or `none` to cut.
 - The lower thirds of `cover` and `profile` wipe out of their tally in 200ms every time their slide comes up, and `v-click` targets wipe in from their left edge the same way. A target given its own animation (`v-click.up`, `clickAnimation`) keeps Slidev's.
 - The REC lamp on the cover blinks once a second. `<Rec>text</Rec>` puts an unlit lamp before the text and takes one click, which lights the lamp and starts the same blinking. `at` works as in `v-click`.
-- With `prefers-reduced-motion: reduce`, nothing wipes or blinks, and a slide that asks for a sliding transition fades instead.
+- With `prefers-reduced-motion: reduce`, nothing wipes or blinks, so slides cut, and a slide that asks for a sliding transition fades instead.
 
 ## Layouts
 

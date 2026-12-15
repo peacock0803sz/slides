@@ -28,6 +28,7 @@
       "aspectRatio": "16/9",
       "canvasWidth": 1280,
       "codeCopy": false,
+      "transition": "oa-wipe | oa-wipe-back",
       "fonts": {
         "sans": "BIZ UDPGothic",
         "mono": "JetBrains Mono",

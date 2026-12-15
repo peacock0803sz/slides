@@ -1,7 +1,37 @@
 /*
- * Slides cut from one to the next like a vision mixer, which is Slidev's behavior when `transition`
- * is unset, so the theme sets no default.
+ * Slides wipe from one to the next like a vision mixer. The package defaults `transition` to
+ * `oa-wipe | oa-wipe-back`: going forward, the next slide wipes in from the left edge, and going back,
+ * the current slide wipes away to the left edge. Slidev renders slides in order, so the moving slide is
+ * the later one and draws on top; the other holds still underneath until the wipe has crossed it.
  */
+.oa-wipe-enter-active {
+  animation: oa-wipe var(--slidev-transition-duration) ease-out;
+}
+
+.oa-wipe-leave-active {
+  animation: oa-hold var(--slidev-transition-duration);
+}
+
+.oa-wipe-back-leave-active {
+  animation: oa-wipe-back var(--slidev-transition-duration) ease-out;
+}
+
+@keyframes oa-wipe-back {
+  from {
+    clip-path: inset(0);
+  }
+
+  to {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* Vue hides a leaving slide as soon as its animation ends, so this one only lasts as long as the wipe */
+@keyframes oa-hold {
+  to {
+    opacity: 1;
+  }
+}
 
 /*
  * Reveal: a v-click target wipes in from its left edge, the way a lower third leaves its tally.
@@ -62,12 +92,15 @@ html.print .oa-rec-lamp,
   animation: none;
 }
 
-/* Reduced motion stops the wipes and the blinking, and turns any sliding transition into a fade */
+/* Reduced motion stops the wipes and the blinking, so slides cut, and turns any sliding transition into a fade */
 @media (prefers-reduced-motion: reduce) {
   :where(.slidev-layout .slidev-vclick-target:not(.slidev-vclick-hidden, [class*="slidev-vclick-anim-"])),
   .slidev-layout.cover > h3,
   .slidev-layout.profile > :is(h1, h2, h3, h4):first-child,
-  .oa-rec-on > .oa-rec-lamp {
+  .oa-rec-on > .oa-rec-lamp,
+  .oa-wipe-enter-active,
+  .oa-wipe-leave-active,
+  .oa-wipe-back-leave-active {
     animation: none;
   }
 
