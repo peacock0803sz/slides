@@ -175,7 +175,6 @@
 
 .slidev-layout :where(li li) {
   padding-left: 24px;
-  font-size: 24px;
   color: var(--oa-text-2);
 }
 
