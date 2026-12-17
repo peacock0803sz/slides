@@ -1,6 +1,6 @@
 ---
 theme: ../../themes/on-air
-title: "施策の前に分母を決める: SREにも統計的な根拠を"
+title: "施策の前に分母を決める"
 titleTemplate: "%s: 2026-12-17 Kubernetes Novice Tokyo #43"
 favicon: https://img.p3ac0ck.net/icons/Crest.png
 layout: cover
@@ -24,7 +24,7 @@ hideInToc: true
 
 # 施策の前に分母を決める
 
-## SREにも統計的な根拠を
+## — SREにも統計的な根拠を —
 
 ### Peacock (Yoichi Takai) / GROOVE X, Inc.<br>2026.12.17 Kubernetes Novice Tokyo #43
 
